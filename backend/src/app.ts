@@ -4,7 +4,9 @@ import helmet from 'helmet';
 import { getEnv } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { apiLimiter } from './middleware/rateLimit.js';
+import { aiRouter } from './routes/ai.js';
 import { customersRouter } from './routes/customers.js';
+import { dashboardRouter } from './routes/dashboard.js';
 import { healthRouter } from './routes/health.js';
 import { inventoryRouter } from './routes/inventory.js';
 import { ordersRouter } from './routes/orders.js';
@@ -46,6 +48,8 @@ export function createApp(): Express {
   app.use('/api/customers', customersRouter);
   app.use('/api/orders', ordersRouter);
   app.use('/api/inventory', inventoryRouter);
+  app.use('/api/dashboard', dashboardRouter);
+  app.use('/api/ai', aiRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
