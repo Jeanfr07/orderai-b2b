@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend · typecheck, tests y build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      # PostgreSQL efímero para las pruebas de integración (no usa Neon).
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: orderai
+          POSTGRES_PASSWORD: orderai
+          POSTGRES_DB: orderai_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U orderai"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://orderai:orderai@localhost:5432/orderai_test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # El agente de IA se mockea: el CI nunca consume tu GEMINI_API_KEY.
+      - run: npm test
+      - run: npm run build
+
+  frontend:
+    name: Frontend · typecheck, tests y build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_API_URL: https://orderai-api.onrender.com
