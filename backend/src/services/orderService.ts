@@ -4,6 +4,7 @@ import { getEnv } from '../config/env.js';
 import { HttpError, notFound } from '../lib/httpError.js';
 import { calculateTotals, lineTotal } from '../lib/money.js';
 import type { CreateOrderInput, OrderSource, OrderStatus } from '../schemas/index.js';
+import { buildWhatsAppLink, formatQuoteMessage } from './whatsappFormatter.js';
 import { releaseStock, reserveStock, type StockLine } from './inventoryService.js';
 
 export interface OrderItem {
@@ -46,6 +47,13 @@ export interface OrderDetail extends OrderSummary {
     city: string;
   };
   items: OrderItem[];
+  links: {
+    /** Ruta del frontend con la vista imprimible (window.print → PDF). */
+    print: string;
+    /** Enlace wa.me con la cotización/pedido formateado en soles. */
+    whatsapp: string;
+    whatsappText: string;
+  };
 }
 
 /**
@@ -297,10 +305,15 @@ export async function getOrder(id: number): Promise<OrderDetail> {
     ),
   ]);
 
-  return {
+  const detail = {
     ...order,
     customer: customer.rows[0]!,
     items: items.rows.map((item) => ({ ...item, lineTotal: lineTotal(item) })),
+  };
+  const whatsappText = formatQuoteMessage(detail);
+  return {
+    ...detail,
+    links: { print: `/cotizaciones/${id}/imprimir`, whatsapp: buildWhatsAppLink(whatsappText), whatsappText },
   };
 }
 
