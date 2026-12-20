@@ -11,6 +11,7 @@ import { healthRouter } from './routes/health.js';
 import { inventoryRouter } from './routes/inventory.js';
 import { ordersRouter } from './routes/orders.js';
 import { categoriesRouter, productsRouter } from './routes/products.js';
+import { webhooksRouter } from './routes/webhooks.js';
 
 /**
  * Construye la app de Express SIN abrir puertos, para que Supertest pueda
@@ -50,6 +51,7 @@ export function createApp(): Express {
   app.use('/api/inventory', inventoryRouter);
   app.use('/api/dashboard', dashboardRouter);
   app.use('/api/ai', aiRouter);
+  app.use('/api/webhooks', webhooksRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
