@@ -1,6 +1,6 @@
 # OrderAI B2B
 
-[![CI](https://github.com/TU_USUARIO/orderai-b2b/actions/workflows/ci.yml/badge.svg)](https://github.com/TU_USUARIO/orderai-b2b/actions/workflows/ci.yml)
+[![CI](https://github.com/Jeanfr07/orderai-b2b/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeanfr07/orderai-b2b/actions/workflows/ci.yml)
 ![Node 26 LTS](https://img.shields.io/badge/node-26%20LTS-339933?logo=node.js&logoColor=white)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 
@@ -14,10 +14,12 @@
 | Catálogo B2B | Dashboard y pedidos |
 | --- | --- |
 | ![Catálogo](docs/screenshots/catalog.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+| **Cotización generada por IA** | **Simulador de WhatsApp** |
+| ![Asistente IA](docs/screenshots/ai-quote.png) | ![WhatsApp](docs/screenshots/whatsapp-sim.png) |
 | **Cotización imprimible (PDF)** | **Kardex por producto** |
 | ![Cotización](docs/screenshots/print.png) | ![Kardex](docs/screenshots/kardex.png) |
 
-<!-- Reemplaza o añade: docs/screenshots/demo.gif (20–30 s) y una captura de la tarjeta de cotización IA -->
+<!-- Opcional: añade docs/screenshots/demo.gif (20–30 s) siguiendo docs/DEMO.md -->
 
 ## Qué hace
 
@@ -73,7 +75,7 @@ Requisitos: **Node.js 26 LTS** (24 LTS también sirve) y una base PostgreSQL (Ne
 
 ```bash
 # 1. Clonar e instalar
-git clone https://github.com/TU_USUARIO/orderai-b2b.git && cd orderai-b2b
+git clone https://github.com/Jeanfr07/orderai-b2b.git && cd orderai-b2b
 (cd backend && npm install) && (cd frontend && npm install)
 
 # 2. Configurar variables (completa DATABASE_URL y GEMINI_API_KEY)
