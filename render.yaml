@@ -1,0 +1,27 @@
+# Blueprint de Render (opcional): New + > Blueprint > selecciona este repo.
+# También puedes crear el Web Service a mano con los mismos valores (ver docs/DEPLOY.md).
+services:
+  - type: web
+    name: orderai-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DEMO_RESET_KEY
+        sync: false
