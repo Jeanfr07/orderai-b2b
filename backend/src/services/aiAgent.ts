@@ -149,6 +149,9 @@ function toAgentError(error: unknown): HttpError {
   if (status === 429) {
     return new HttpError(429, 'AI_QUOTA', 'Se alcanzó la cuota gratuita de Gemini. Intenta en un minuto.');
   }
+  if (status === 400) {
+    return new HttpError(503, 'AI_REJECTED', 'Gemini rechazó la solicitud. Revisa GEMINI_API_KEY y GEMINI_MODEL en el servidor.');
+  }
   if (status === 401 || status === 403) {
     return new HttpError(503, 'AI_AUTH', 'La clave de Gemini no es válida o aún no se activa (espera ~1 minuto si es nueva).');
   }
