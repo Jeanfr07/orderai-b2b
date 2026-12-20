@@ -63,7 +63,7 @@ Prueba: `curl https://TU_API.onrender.com/api/health` debe responder `"status":"
 
 1. En Render, cambia `CORS_ORIGIN` a `https://TU_APP.vercel.app,http://localhost:5173` y guarda (se redepliega solo).
 2. Abre la app en una ventana de incógnito y recorre: catálogo → carrito → cotización → imprimir → WhatsApp → dashboard → convertir → Kardex → asistente IA → simulador WhatsApp.
-3. Actualiza en el `README.md` los enlaces de demo, API y el badge de CI (`TU_USUARIO`).
+3. Actualiza en el `README.md` los enlaces de demo, API .
 
 ## Problemas comunes
 

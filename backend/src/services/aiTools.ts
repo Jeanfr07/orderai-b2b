@@ -5,6 +5,7 @@ import type { OrderSource } from '../schemas/index.js';
 import { findCustomerByHint, listCustomers } from './customerService.js';
 import { getDashboardSummary } from './dashboardService.js';
 import { createOrder, findOrders, getOrder, type OrderDetail } from './orderService.js';
+import { formatDatePe } from './whatsappFormatter.js';
 import { getProduct, listProducts, type Product } from './productService.js';
 
 /**
@@ -172,8 +173,8 @@ export async function executeTool(name: string, rawArgs: unknown, ctx: ToolConte
             status: o.status,
             company: o.companyName,
             total_con_igv: o.total,
-            created_at: o.createdAt,
-            expires_at: o.expiresAt,
+            fecha: formatDatePe(o.createdAt),
+            vence_el: o.expiresAt ? formatDatePe(o.expiresAt) : null,
             expired: o.isExpired,
           })),
           items: detail?.items.map((i) => ({ sku: i.sku, name: i.name, quantity: i.quantity, unit_price: i.unitPrice })),
@@ -249,7 +250,8 @@ export async function executeTool(name: string, rawArgs: unknown, ctx: ToolConte
             subtotal: quote.subtotal,
             igv_18: quote.igv,
             total: quote.total,
-            expires_at: quote.expiresAt,
+            // Fecha en hora de Lima para que el modelo no la recalcule desde UTC.
+            vence_el: quote.expiresAt ? formatDatePe(quote.expiresAt) : null,
           },
         };
       } catch (error) {

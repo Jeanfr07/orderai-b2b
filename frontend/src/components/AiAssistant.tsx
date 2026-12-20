@@ -279,12 +279,12 @@ function WhatsAppSimulator() {
     <>
       <div className="flex items-center gap-2 border-b border-slate-200 bg-[#075e54] px-4 py-2 text-white">
         <MessageCircle className="size-4" />
-        <label className="flex flex-1 items-center gap-2 text-xs">
-          <span className="opacity-80">Escribe como:</span>
+        <label className="flex min-w-0 flex-1 items-center gap-2 text-xs">
+          <span className="shrink-0 opacity-80">Escribe como:</span>
           <select
             value={from}
             onChange={(event) => changeSender(event.target.value)}
-            className="flex-1 rounded bg-white/15 px-2 py-1 text-xs text-white focus:outline-none [&>option]:text-slate-900"
+            className="min-w-0 flex-1 truncate rounded bg-white/15 px-2 py-1 text-xs text-white focus:outline-none [&>option]:text-slate-900"
           >
             {customers.data
               ?.filter((customer) => customer.phone)
